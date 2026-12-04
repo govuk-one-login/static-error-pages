@@ -21,6 +21,7 @@
   "homepage": "https://github.com/govuk-one-login/static-error-pages#readme",
   "overrides": {
     "brace-expansion": "5.0.12",
+    "terser": "5.51.4"
     "cross-spawn": "7.1.2"
   },
   "devDependencies": {
