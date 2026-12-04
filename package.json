@@ -22,6 +22,7 @@
   "overrides": {
     "brace-expansion": "5.0.12",
     "terser": "5.51.4"
+    "cross-spawn": "7.1.2"
   },
   "devDependencies": {
     "@axe-core/puppeteer": "^4.9.1",
