@@ -6,7 +6,9 @@ describe("Google", () => {
   let browser, page;
 
   beforeAll(async () => {
-    browser = await puppeteer.launch();
+    browser = await puppeteer.launch({
+      args: process.env.CI ? ["--no-sandbox", "--disable-setuid-sandbox"] : [],
+    });
     page = await browser.newPage();
     await page.goto("http://localhost:9000");
   });
