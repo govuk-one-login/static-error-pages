@@ -1,17 +1,21 @@
-require("expect-puppeteer");
-const { AxePuppeteer } = require("@axe-core/puppeteer");
-const { createHtmlReport } = require("axe-html-reporter");
+import puppeteer from "puppeteer";
+import { AxePuppeteer } from "@axe-core/puppeteer";
+import { createHtmlReport } from "axe-html-reporter";
 
 describe("Google", () => {
+  let browser, page;
+
   beforeAll(async () => {
+    browser = await puppeteer.launch();
+    page = await browser.newPage();
     await page.goto("http://localhost:9000");
   });
 
+  afterAll(() => browser.close());
+
   it("should pass accessibility tests", async () => {
     const results = await new AxePuppeteer(page).analyze();
-    createHtmlReport({
-      results: results,
-    });
+    createHtmlReport({ results });
     expect(results.violations.length).toBe(0);
   });
 });
